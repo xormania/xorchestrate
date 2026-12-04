@@ -34,12 +34,13 @@ none. uv is the only hard requirement; the install script installs it if missing
 | Path | Command | Status |
 | --- | --- | --- |
 | Package index | `uv tool install xork` or `uv tool install xorchestrate` (the same launcher; install one of the two), or the same with `pipx install` | works once the first release is published to PyPI (see below) |
-| Git | `uv tool install git+https://github.com/xormania/xorchestrate@vX.Y.Z` | works today |
-| Install script | `curl -LsSf https://raw.githubusercontent.com/xormania/xorchestrate/master/scripts/install.sh \| sh` | installs uv if missing, then the launcher from the package index (or git) |
+| Git | `uv tool install git+https://github.com/xormania/xorchestrate@vX.Y.Z` | available once a release tag exists |
+| Install script | `curl -LsSf https://raw.githubusercontent.com/xormania/xorchestrate/master/scripts/install.sh \| sh` | installs uv if missing and requires a published package or a release tag |
 | No install | `uvx --from <source> xo <command>` | runs the launcher from uv's cache each time |
 
-Replace `vX.Y.Z` with a release tag, for example the newest one listed on the
-repository's releases page.
+After the first release is tagged, replace `vX.Y.Z` with a tag from the
+[releases page](https://github.com/xormania/xorchestrate/releases). For development
+before the first tag, follow the [checkout setup](../README.md#testing-framework).
 
 ### Package index
 
@@ -66,8 +67,8 @@ script refuses to install one name while uv has the other installed.
 
 **Not available yet.** Releases are published to PyPI automatically when a
 release tag is pushed, but no release has been published so far; both names are
-reserved by `0.0.1` placeholders that contain nothing usable. Until the first
-release, use the git path.
+reserved by `0.0.1` placeholders that contain nothing usable. The Git path
+becomes available after the first release is tagged.
 
 ### Git
 
@@ -111,10 +112,10 @@ always installs `xorchestrate`). It names `xo` in the next steps only when that
 It needs uv 0.4.23 or newer and stops with that message for an older uv. The whole
 script runs from a function called on its last line, so a partly downloaded copy
 does nothing. It never uses `sudo`, and running it again is safe: an installed launcher is kept
-unless you ask for another release. Until the first PyPI release, use
-`--git vX.Y.Z`. Settings: `XORCHESTRATE_INDEX_URL` selects another package index,
-`XORCHESTRATE_REPOSITORY` another git repository, and `UV_INSTALLER_URL` another
-uv installer.
+unless you ask for another release. The `--git vX.Y.Z` option requires an existing
+release tag. To select another package index, set `XORCHESTRATE_INDEX_URL`.
+`XORCHESTRATE_REPOSITORY` selects another git repository, and `UV_INSTALLER_URL`
+selects another uv installer.
 
 ### No install (`uvx`)
 
